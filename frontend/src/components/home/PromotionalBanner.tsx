@@ -33,7 +33,7 @@ export function PromotionalBanner() {
         {/* 1. Side-by-Side Deal Banners matching Reference Design */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Left Banner: Summer Sale */}
-          <div className="relative rounded-3xl bg-[#edf5f0] p-6 sm:p-8 flex items-center justify-between overflow-hidden shadow-xs border border-[#dcece2] min-h-[220px]">
+          <div className="relative rounded-3xl bg-[#edf5f0] p-6 sm:p-8 flex items-center justify-between overflow-hidden shadow-xs border border-[#dcece2] h-[220px] sm:h-[240px]">
             <div className="space-y-3 z-10 max-w-[60%]">
               <span className="text-xs font-bold text-gray-700 tracking-wide block">
                 Summer Sale
@@ -54,17 +54,19 @@ export function PromotionalBanner() {
             </div>
 
             {/* Product Image */}
-            <div className="w-36 h-36 sm:w-44 sm:h-44 shrink-0 flex items-center justify-center">
+            <div className="w-32 h-32 sm:w-40 sm:h-40 shrink-0 flex items-center justify-center relative overflow-hidden rounded-2xl">
               <img
                 src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80"
                 alt="Summer Sale Bag & Accessories"
-                className="w-full h-full object-contain drop-shadow-md group-hover:scale-105 transition-transform"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover rounded-2xl drop-shadow-md group-hover:scale-105 transition-transform"
               />
             </div>
           </div>
 
           {/* Right Banner: Deal Of The Day */}
-          <div className="relative rounded-3xl bg-[#fbf5eb] p-6 sm:p-8 flex items-center justify-between overflow-hidden shadow-xs border border-[#f5e7d3] min-h-[220px]">
+          <div className="relative rounded-3xl bg-[#fbf5eb] p-6 sm:p-8 flex items-center justify-between overflow-hidden shadow-xs border border-[#f5e7d3] h-[220px] sm:h-[240px]">
             <div className="space-y-3 z-10 max-w-[60%]">
               <div>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight">
@@ -100,11 +102,13 @@ export function PromotionalBanner() {
             </div>
 
             {/* Headphones / Gadget Image */}
-            <div className="w-36 h-36 sm:w-44 sm:h-44 shrink-0 flex items-center justify-center">
+            <div className="w-32 h-32 sm:w-40 sm:h-40 shrink-0 flex items-center justify-center relative overflow-hidden rounded-2xl">
               <img
                 src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=80"
                 alt="Deal of the day Headphones"
-                className="w-full h-full object-contain drop-shadow-md group-hover:scale-105 transition-transform"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover rounded-2xl drop-shadow-md group-hover:scale-105 transition-transform"
               />
             </div>
           </div>

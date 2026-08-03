@@ -26,7 +26,7 @@ export function HeroSlider() {
   const slide = HERO_SLIDES[currentSlide];
 
   return (
-    <div className="relative overflow-hidden bg-[#f4f6f5] border-b border-gray-100 min-h-[300px] sm:min-h-[350px] lg:min-h-[380px] flex items-center py-5 sm:py-8">
+    <div className="relative overflow-hidden bg-[#f4f6f5] border-b border-gray-100 h-[380px] sm:h-[420px] lg:h-[450px] flex items-center">
       {/* Background Soft Decorative Shape */}
       <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#eaf5ef]/60 to-transparent pointer-events-none" />
 
@@ -44,19 +44,19 @@ export function HeroSlider() {
               You'll <span className="text-[#2d7a4c] font-normal italic">Love ♡</span>
             </h1>
 
-            <p className="text-xs sm:text-sm text-gray-500 leading-relaxed max-w-lg mx-auto lg:mx-0">
+            <p className="text-xs sm:text-sm text-gray-500 leading-relaxed max-w-lg mx-auto lg:mx-0 line-clamp-2">
               {slide.subtitle || "Explore our latest collection of premium products carefully selected for quality, style and you."}
             </p>
           </div>
 
-          {/* Right Image Feature with Light Arched Backdrop & Floating Green Discount Badge */}
-          <div className="lg:col-span-5 relative hidden sm:block">
-            <div className="relative mx-auto max-w-md lg:max-w-none flex items-center justify-center">
+          {/* Right Image Feature with Fixed Bounding Box & Aspect Protection */}
+          <div className="lg:col-span-5 relative hidden sm:flex items-center justify-center h-[280px] lg:h-[320px] overflow-hidden">
+            <div className="relative w-full h-full max-w-sm flex items-center justify-center">
               {/* Arched Backdrop Shape */}
-              <div className="w-[240px] h-[260px] lg:w-[280px] lg:h-[300px] rounded-t-full bg-[#e3f0e8] absolute bottom-0 z-0" />
+              <div className="w-[220px] h-[240px] lg:w-[260px] lg:h-[280px] rounded-t-full bg-[#e3f0e8] absolute bottom-0 z-0" />
 
               {/* Floating Green Circle Badge */}
-              <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-[#2d7a4c] text-white font-black text-[10px] flex flex-col items-center justify-center text-center shadow-lg absolute -top-3 right-1 lg:right-4 z-20 border-2 border-white">
+              <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-[#2d7a4c] text-white font-black text-[10px] flex flex-col items-center justify-center text-center shadow-lg absolute top-1 right-2 lg:right-4 z-20 border-2 border-white shrink-0">
                 <span className="text-[8px] tracking-wider uppercase font-semibold">UP TO</span>
                 <span className="text-xs lg:text-sm font-extrabold leading-none">50%</span>
                 <span className="text-[8px] tracking-wider uppercase font-semibold">OFF</span>
@@ -66,7 +66,9 @@ export function HeroSlider() {
               <img
                 src={slide.image}
                 alt={slide.title}
-                className="w-full h-[240px] lg:h-[280px] object-cover rounded-2xl relative z-10 shadow-md"
+                loading="eager"
+                decoding="async"
+                className="w-full h-[220px] lg:h-[260px] object-cover object-center rounded-2xl relative z-10 shadow-md transition-opacity duration-300"
               />
             </div>
           </div>

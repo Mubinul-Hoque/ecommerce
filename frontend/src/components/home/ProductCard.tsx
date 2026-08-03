@@ -51,14 +51,16 @@ export function ProductCard({
       : 0;
 
   return (
-    <div className="group relative rounded-2xl border border-gray-100 bg-white hover:shadow-lg transition-all duration-300 flex flex-col justify-between p-3.5 sm:p-4">
+    <div className="group relative rounded-2xl border border-gray-100 bg-white hover:shadow-lg transition-all duration-300 flex flex-col justify-between p-3.5 sm:p-4 h-full">
       <div>
         {/* Image & Badges Container */}
-        <div className="relative aspect-square w-full rounded-xl overflow-hidden mb-3">
+        <div className="relative aspect-square w-full rounded-xl overflow-hidden mb-3 bg-[#f8faf9] shrink-0">
           <img
             src={product.image || product.main_image || "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80"}
             alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 select-none"
           />
 
           {/* Badges Top Left */}
