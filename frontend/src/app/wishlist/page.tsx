@@ -48,18 +48,20 @@ export default function WishlistPage() {
       {/* Wishlist Grid */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
         {wishlistItems.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch">
             {wishlistItems.map((product) => (
               <div
                 key={product.id}
-                className="bg-white rounded-3xl border border-gray-100 p-4 space-y-3 hover:shadow-lg transition-all flex flex-col justify-between group"
+                className="bg-white rounded-3xl border border-gray-100 p-4 space-y-3 hover:shadow-lg transition-all flex flex-col justify-between group h-full"
               >
                 <div>
-                  <div className="relative aspect-square w-full rounded-2xl overflow-hidden mb-3 bg-gray-50">
+                  <div className="relative aspect-square w-full rounded-2xl overflow-hidden mb-3 bg-[#f4f6f5] shrink-0">
                     <img
-                      src={product.image}
+                      src={product.image || product.main_image || "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80"}
                       alt={product.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 select-none pointer-events-none"
                     />
                     <button
                       onClick={() => handleRemoveFromWishlist(product.id)}

@@ -61,7 +61,7 @@ function BrandDetailContent({ params }: { params: Promise<{ slug: string }> }) {
       {/* Product Grid */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
         {products.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5 items-stretch">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} showBuyNow={true} />
             ))}

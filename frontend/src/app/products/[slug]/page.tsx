@@ -187,14 +187,16 @@ function ProductDetailContent({ params }: { params: Promise<{ slug: string }> })
 
               {/* Main Image with Hover Zoom */}
               <div
-                className="relative flex-1 aspect-square rounded-3xl overflow-hidden bg-white border border-gray-100 shadow-sm cursor-crosshair group"
+                className="relative flex-1 aspect-square rounded-3xl overflow-hidden bg-[#f4f6f5] border border-gray-100 shadow-sm cursor-crosshair group"
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
               >
                 <img
                   src={activeImage}
                   alt={product.name}
-                  className="w-full h-full object-cover rounded-3xl"
+                  loading="eager"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover object-center rounded-3xl select-none"
                 />
 
                 {/* Magnified Hover Zoom Box */}
