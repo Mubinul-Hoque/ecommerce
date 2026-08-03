@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -20,6 +20,7 @@ import { CATEGORIES, PRODUCTS } from "@/lib/mockData";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useAuth } from "@/context/AuthContext";
+import { formatPrice } from "@/lib/utils";
 
 export function Header() {
   const router = useRouter();
@@ -33,12 +34,16 @@ export function Header() {
 
   const searchSuggestions =
     searchQuery.trim().length > 0
-      ? PRODUCTS.filter(
-          (p) =>
-            p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            (p.brand && p.brand.toLowerCase().includes(searchQuery.toLowerCase()))
-        ).slice(0, 5)
+      ? PRODUCTS.filter((p) => {
+          const cat = p.category || p.category_name || "";
+          const brand = p.brand || p.brand_name || "";
+          const query = searchQuery.toLowerCase();
+          return (
+            p.name.toLowerCase().includes(query) ||
+            cat.toLowerCase().includes(query) ||
+            brand.toLowerCase().includes(query)
+          );
+        }).slice(0, 5)
       : [];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -179,7 +184,7 @@ export function Header() {
                           {item.name}
                         </h4>
                         <span className="text-[10px] text-gray-500 font-semibold">
-                          ${(item.price / 100).toFixed(2)} • <span className="capitalize">{item.category}</span>
+                          {formatPrice(item.price)} • <span className="capitalize">{item.category || item.category_name || "General"}</span>
                         </span>
                       </div>
                     </Link>
@@ -247,9 +252,11 @@ export function Header() {
             className="relative p-2 rounded-full text-gray-700 hover:bg-[#eaf5ef] hover:text-rose-500 transition-all flex items-center"
           >
             <Heart className="w-5 h-5" />
-            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#2d7a4c] text-white font-bold text-[10px] flex items-center justify-center shadow-xs">
-              {wishlistCount}
-            </span>
+            {wishlistCount > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-[#2d7a4c] text-white font-bold text-[10px] flex items-center justify-center shadow-xs animate-scale-in">
+                {wishlistCount}
+              </span>
+            )}
           </Link>
 
           {/* Cart with Green Notification Badge */}
@@ -259,9 +266,11 @@ export function Header() {
             className="relative p-2 rounded-full text-gray-700 hover:bg-[#eaf5ef] hover:text-[#2d7a4c] transition-all flex items-center"
           >
             <ShoppingBag className="w-5 h-5" />
-            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#2d7a4c] text-white font-bold text-[10px] flex items-center justify-center shadow-xs">
-              {totalItemsCount}
-            </span>
+            {totalItemsCount > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-[#2d7a4c] text-white font-bold text-[10px] flex items-center justify-center shadow-xs animate-scale-in">
+                {totalItemsCount}
+              </span>
+            )}
           </Link>
 
           {/* Mobile Menu Button */}

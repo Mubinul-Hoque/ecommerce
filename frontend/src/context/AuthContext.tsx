@@ -1,18 +1,10 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { User } from "@/lib/types";
+import { API_BASE_URL, AUTH_TOKEN_KEY as TOKEN_KEY, AUTH_USER_KEY as USER_KEY, ADMIN_ROLES } from "@/lib/constants";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
-
-export interface AuthUser {
-  id: number;
-  name: string;
-  email: string;
-  phone?: string;
-  avatar?: string;
-  status: string;
-  roles: string[];
-}
+export type AuthUser = User;
 
 interface AuthContextType {
   user: AuthUser | null;
@@ -26,9 +18,6 @@ interface AuthContextType {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-const TOKEN_KEY = "shoukheen_auth_token_v1";
-const USER_KEY  = "shoukheen_auth_user_v1";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);

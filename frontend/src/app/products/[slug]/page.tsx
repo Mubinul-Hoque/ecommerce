@@ -23,6 +23,7 @@ import { useRouter } from "next/navigation";
 import { PRODUCTS, REVIEWS, Product } from "@/lib/mockData";
 import { ProductCard } from "@/components/home/ProductCard";
 import { Header } from "@/components/layout/Header";
+import { formatPrice } from "@/lib/utils";
 import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
@@ -37,16 +38,20 @@ function ProductDetailContent({ params }: { params: Promise<{ slug: string }> })
   const product = PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
 
   // Gallery Images State
-  const galleryImages = product.images && product.images.length > 0
+  const rawImages = product.images && product.images.length > 0
     ? product.images
     : [
-        product.image,
+        product.image || product.main_image || "",
         "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80",
         "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
         "https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?auto=format&fit=crop&w=600&q=80",
       ];
 
-  const [activeImage, setActiveImage] = useState(galleryImages[0]);
+  const galleryImages: string[] = rawImages.map((img) =>
+    typeof img === "string" ? img : img.image_url
+  );
+
+  const [activeImage, setActiveImage] = useState<string>(galleryImages[0] || "");
   const [zoomStyle, setZoomStyle] = useState({ display: "none", opacity: 0, x: "0%", y: "0%" });
   const [quantity, setQuantity] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
@@ -252,16 +257,16 @@ function ProductDetailContent({ params }: { params: Promise<{ slug: string }> })
                       <Star
                         key={i}
                         className={`w-4 h-4 ${
-                          i < Math.floor(product.rating)
+                          i < Math.floor(product.rating || 5)
                             ? "text-amber-400 fill-amber-400"
                             : "text-gray-200 fill-gray-200"
                         }`}
                       />
                     ))}
                   </div>
-                  <span className="font-extrabold text-gray-900">{product.rating}</span>
+                  <span className="font-extrabold text-gray-900">{product.rating || 4.9}</span>
                   <a href="#reviews" onClick={() => setActiveTab("reviews")} className="text-gray-500 underline hover:text-[#2d7a4c] ml-1">
-                    ({product.reviewCount} customer reviews)
+                    ({product.reviewCount || product.review_count || 0} customer reviews)
                   </a>
                 </div>
               </div>
@@ -271,16 +276,16 @@ function ProductDetailContent({ params }: { params: Promise<{ slug: string }> })
             <div className="p-4 rounded-2xl bg-white border border-gray-100 space-y-1 shadow-2xs">
               <div className="flex items-baseline gap-3">
                 <span className="text-3xl font-black text-gray-900">
-                  ${(product.price / 100).toFixed(2)}
+                  {formatPrice(product.price)}
                 </span>
                 {product.originalPrice && (
                   <span className="text-base text-gray-400 line-through">
-                    ${(product.originalPrice / 100).toFixed(2)}
+                    {formatPrice(product.originalPrice)}
                   </span>
                 )}
                 {product.discountPercentage && (
                   <span className="text-xs font-bold text-[#2d7a4c] bg-[#eaf5ef] px-2.5 py-0.5 rounded-full">
-                    Save ${((product.originalPrice! - product.price) / 100).toFixed(2)}
+                    Save {formatPrice(product.originalPrice! - product.price)}
                   </span>
                 )}
               </div>
@@ -503,7 +508,7 @@ function ProductDetailContent({ params }: { params: Promise<{ slug: string }> })
             <div className="flex flex-col sm:flex-row items-center gap-4 border-t lg:border-t-0 lg:border-l border-gray-200 pt-4 lg:pt-0 lg:pl-8 text-center sm:text-left">
               <div>
                 <span className="text-xs font-bold text-gray-400 block">Total Bundle Price:</span>
-                <span className="text-2xl font-black text-gray-900">${(totalBundlePrice / 100).toFixed(2)}</span>
+                <span className="text-2xl font-black text-gray-900">{formatPrice(totalBundlePrice)}</span>
               </div>
               <button
                 onClick={handleAddToCart}
@@ -516,14 +521,14 @@ function ProductDetailContent({ params }: { params: Promise<{ slug: string }> })
         </section>
 
         {/* Detailed Tabs Section (Description, Specifications, Features, Reviews) */}
-        <section id="reviews" className="bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-xs">
+        <section id="reviews" className="bg-[#f8faf9] rounded-3xl border border-gray-100 overflow-hidden shadow-xs">
           {/* Tab Navigation Bar */}
           <div className="flex border-b border-gray-100 overflow-x-auto bg-[#f8faf9]">
             {[
               { id: "desc", label: "Product Description" },
               { id: "specs", label: "Specifications" },
               { id: "features", label: "Key Features" },
-              { id: "reviews", label: `Customer Reviews (${product.reviewCount})` },
+              { id: "reviews", label: `Customer Reviews (${product.reviewCount || product.review_count || 0})` },
             ].map((tab) => (
               <button
                 key={tab.id}

@@ -13,6 +13,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
+import { formatPrice } from "@/lib/utils";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
@@ -87,10 +88,8 @@ function CheckoutContent() {
   const [transactionId, setTransactionId] = useState("");
 
   // ── Pricing (in BDT) ────────────────────────────────────────────────────
-  // Products prices are in cents in mockData; convert to BDT by treating as paisa (÷100 * 100 = same)
-  // or if price is already in BDT, just use directly — use price/100*85 as rough BDT conversion
-  const subtotalBDT  = orderItems.reduce((s, i) => s + (i.product.price / 100) * 85 * i.quantity, 0);
-  const taxBDT       = subtotalBDT * 0.05;
+  const subtotalBDT   = orderItems.reduce((s, i) => s + i.product.price * i.quantity, 0);
+  const taxBDT        = subtotalBDT * 0.05;
   const grandTotalBDT = subtotalBDT + deliveryCharge + taxBDT;
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
@@ -392,7 +391,7 @@ function CheckoutContent() {
                       <p className="text-[10px] text-gray-400">Qty: {item.quantity}</p>
                     </div>
                     <span className="font-extrabold text-gray-900 shrink-0">
-                      ৳{((item.product.price / 100) * 85 * item.quantity).toFixed(0)}
+                      {formatPrice(item.product.price * item.quantity)}
                     </span>
                   </div>
                 ))}
@@ -402,7 +401,7 @@ function CheckoutContent() {
               <div className="space-y-2 pt-2 border-t border-gray-100 text-xs font-semibold">
                 <div className="flex justify-between text-gray-600">
                   <span>Subtotal</span>
-                  <span className="font-bold text-gray-900">৳{subtotalBDT.toFixed(2)}</span>
+                  <span className="font-bold text-gray-900">{formatPrice(subtotalBDT)}</span>
                 </div>
 
                 {/* Delivery Charge — live from zone selection */}
@@ -414,18 +413,18 @@ function CheckoutContent() {
                   {zonesLoading ? (
                     <span className="text-gray-400 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> …</span>
                   ) : (
-                    <span className="font-bold text-gray-900">৳{deliveryCharge.toFixed(0)}</span>
+                    <span className="font-bold text-gray-900">{formatPrice(deliveryCharge)}</span>
                   )}
                 </div>
 
                 <div className="flex justify-between text-gray-600">
                   <span>Tax (5%)</span>
-                  <span className="font-bold text-gray-900">৳{taxBDT.toFixed(2)}</span>
+                  <span className="font-bold text-gray-900">{formatPrice(taxBDT)}</span>
                 </div>
 
                 <div className="flex justify-between text-sm font-black text-gray-900 pt-3 border-t border-gray-200">
                   <span>Grand Total</span>
-                  <span className="text-[#2d7a4c]">৳{grandTotalBDT.toFixed(2)}</span>
+                  <span className="text-[#2d7a4c]">{formatPrice(grandTotalBDT)}</span>
                 </div>
               </div>
 

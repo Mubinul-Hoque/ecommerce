@@ -1,0 +1,102 @@
+/* =============================================================================
+   SHOUKHEEN — COMPONENTS LAYER
+   Shared component design tokens and base element styling.
+   ============================================================================= */
+
+/* Brand Primary Button */
+.btn-primary {
+  display: inline-flex;
+  items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-brand);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-extrabold);
+  font-size: var(--font-size-xs);
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brand-dark);
+  box-shadow: var(--shadow-brand);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Secondary / Outline Button */
+.btn-outline {
+  display: inline-flex;
+  items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  font-weight: var(--font-weight-extrabold);
+  font-size: var(--font-size-xs);
+  transition: all var(--transition-fast);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+/* Input Fields */
+.input-base {
+  width: 100%;
+  background-color: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-xl);
+  padding: 0.625rem 0.875rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  transition: border-color var(--transition-fast);
+}
+
+.input-base:focus {
+  outline: none;
+  border-color: var(--color-brand);
+}
+
+/* Status Badges */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  font-size: 0.625rem; /* 10px */
+  font-weight: var(--font-weight-extrabold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-status-success {
+  background-color: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.badge-status-warning {
+  background-color: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.badge-status-danger {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+.badge-status-info {
+  background-color: var(--color-info-light);
+  color: var(--color-info);
+}

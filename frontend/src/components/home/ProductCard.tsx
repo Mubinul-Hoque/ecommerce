@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Heart, ShoppingBag, Star, Check, Zap } from "lucide-react";
-import { Product } from "@/lib/mockData";
+import { Product } from "@/lib/types";
+import { formatPrice } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 
@@ -55,7 +56,7 @@ export function ProductCard({
         {/* Image & Badges Container */}
         <div className="relative aspect-square w-full rounded-xl overflow-hidden mb-3">
           <img
-            src={product.image}
+            src={product.image || product.main_image || "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80"}
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
@@ -102,11 +103,11 @@ export function ProductCard({
           {/* Price & Struck-Through Original Price */}
           <div className="flex items-baseline gap-2 pt-0.5">
             <span className="text-sm sm:text-base font-extrabold text-gray-900">
-              ${(product.price / 100).toFixed(2)}
+              {formatPrice(product.price)}
             </span>
             {product.originalPrice && (
               <span className="text-xs text-gray-400 line-through">
-                ${(product.originalPrice / 100).toFixed(2)}
+                {formatPrice(product.originalPrice)}
               </span>
             )}
           </div>
@@ -118,7 +119,7 @@ export function ProductCard({
                 <Star
                   key={i}
                   className={`w-3.5 h-3.5 ${
-                    i < Math.floor(product.rating)
+                    i < Math.floor(product.rating || 5)
                       ? "text-amber-400 fill-amber-400"
                       : "text-gray-200 fill-gray-200"
                   }`}
@@ -126,7 +127,7 @@ export function ProductCard({
               ))}
             </div>
             <span className="text-gray-400 text-[11px] font-medium ml-1">
-              ({product.reviewCount})
+              ({product.reviewCount || product.review_count || 0})
             </span>
           </div>
 

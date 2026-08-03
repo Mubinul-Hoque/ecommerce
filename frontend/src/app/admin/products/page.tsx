@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -101,25 +101,27 @@ export default function AdminProductManagementPage() {
     setFormData({
       name: product.name,
       slug: product.slug,
-      category: product.category,
+      category: product.category || product.category_name || "General",
       subcategory: product.subcategory || "General",
-      brand: product.brand || "Artisan BD",
+      brand: product.brand || product.brand_name || "Artisan BD",
       price: product.price,
       originalPrice: product.originalPrice || Math.round(product.price * 1.3),
-      image: product.image,
-      images: product.images || [product.image],
+      image: product.image || product.main_image || "",
+      images: Array.isArray(product.images)
+        ? (product.images as string[])
+        : [product.image || product.main_image || ""],
       color: product.color || "Black",
       size: product.size || "Standard",
       stockSold: product.stockSold || 15,
       totalStock: product.totalStock || 40,
       inStock: product.inStock ?? true,
-      shortDesc: product.shortDesc,
-      fullDesc: product.fullDesc || product.shortDesc,
+      shortDesc: product.shortDesc || product.short_description || "",
+      fullDesc: product.fullDesc || product.full_description || product.shortDesc || "",
       sku: product.sku || `SKU-SHK-${product.id}`,
       tags: ["Featured", "In Stock"],
       metaTitle: `${product.name} - Shoukheen BD`,
-      metaDesc: product.shortDesc,
-      metaKeywords: `${product.category}, ${product.brand}, buy online`,
+      metaDesc: product.shortDesc || product.short_description || "",
+      metaKeywords: `${product.category || product.category_name || "General"}, ${product.brand || product.brand_name || "Artisan BD"}, buy online`,
     });
     setModalMode("edit");
   };
@@ -189,11 +191,13 @@ export default function AdminProductManagementPage() {
   };
 
   const filteredProducts = productList.filter((prod) => {
-    const matchesCategory = categoryFilter === "all" || prod.category === categoryFilter;
+    const prodCat = prod.category || prod.category_name || "";
+    const prodBrand = prod.brand || prod.brand_name || "";
+    const matchesCategory = categoryFilter === "all" || prodCat === categoryFilter;
     const matchesSearch =
       prod.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      prod.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (prod.brand && prod.brand.toLowerCase().includes(searchQuery.toLowerCase()));
+      prodCat.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      prodBrand.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 

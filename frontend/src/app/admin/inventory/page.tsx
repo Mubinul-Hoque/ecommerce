@@ -150,7 +150,7 @@ export default function AdminInventoryManagementPage() {
     const matchesTab = activeTab === "all" || (activeTab === "low-stock" && stockLeft <= 10);
     const matchesSearch =
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (p.category || p.category_name || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
       (p.sku && p.sku.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesTab && matchesSearch;
   });

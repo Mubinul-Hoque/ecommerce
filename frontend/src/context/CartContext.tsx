@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { Product } from "@/lib/mockData";
+import { Product } from "@/lib/types";
 import { trackAddToCart } from "@/lib/tracking";
 
 export interface CartItem {

@@ -1,31 +1,5 @@
-export interface Product {
-  id: number;
-  slug: string;
-  name: string;
-  category: string;
-  subcategory?: string;
-  price: number;
-  originalPrice?: number;
-  discountPercentage?: number;
-  rating: number;
-  reviewCount: number;
-  image: string;
-  images?: string[];
-  isNew?: boolean;
-  isBestSeller?: boolean;
-  isFlashSale?: boolean;
-  stockSold?: number;
-  totalStock?: number;
-  brand?: string;
-  color?: string;
-  size?: string;
-  inStock?: boolean;
-  shortDesc: string;
-  fullDesc?: string;
-  sku?: string;
-  specifications?: Record<string, string>;
-  features?: string[];
-}
+import { Product } from "./types/product";
+export type { Product };
 
 export interface Category {
   id: number;

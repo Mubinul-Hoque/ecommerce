@@ -19,7 +19,15 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*":            ["./src/*"],
+      "@styles/*":      ["./src/styles/*"],
+      "@lib/*":         ["./src/lib/*"],
+      "@hooks/*":       ["./src/lib/hooks/*"],
+      "@queries/*":     ["./src/lib/queries/*"],
+      "@types-app/*":   ["./src/lib/types/*"],
+      "@components/*":  ["./src/components/*"],
+      "@context/*":     ["./src/context/*"],
+      "@providers/*":   ["./src/providers/*"]
     }
   },
   "include": [

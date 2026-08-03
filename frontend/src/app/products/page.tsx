@@ -72,18 +72,21 @@ function ProductsCatalogContent() {
   // Filter Logic
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((product) => {
+      const prodCat = product.category || product.category_name || "";
+      const prodBrand = product.brand || product.brand_name || "";
+
       // Search Query Filter
       if (
         searchQuery &&
         !product.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
-        !product.category.toLowerCase().includes(searchQuery.toLowerCase()) &&
-        (!product.brand || !product.brand.toLowerCase().includes(searchQuery.toLowerCase()))
+        !prodCat.toLowerCase().includes(searchQuery.toLowerCase()) &&
+        !prodBrand.toLowerCase().includes(searchQuery.toLowerCase())
       ) {
         return false;
       }
 
       // Category Filter
-      if (selectedCategory !== "all" && product.category !== selectedCategory) {
+      if (selectedCategory !== "all" && prodCat !== selectedCategory) {
         return false;
       }
 
@@ -123,17 +126,17 @@ function ProductsCatalogContent() {
       }
 
       // Rating Filter
-      if (minRating > 0 && product.rating < minRating) {
+      if (minRating > 0 && (product.rating || 5) < minRating) {
         return false;
       }
 
       return true;
     }).sort((a, b) => {
       if (sortBy === "newest") return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
-      if (sortBy === "best-selling") return (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0) || (b.reviewCount - a.reviewCount);
+      if (sortBy === "best-selling") return (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0) || ((b.reviewCount || b.review_count || 0) - (a.reviewCount || a.review_count || 0));
       if (sortBy === "price-low") return a.price - b.price;
       if (sortBy === "price-high") return b.price - a.price;
-      if (sortBy === "rating") return b.rating - a.rating;
+      if (sortBy === "rating") return (b.rating || 5) - (a.rating || 5);
       return 0;
     });
   }, [

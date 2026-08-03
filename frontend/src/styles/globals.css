@@ -1,0 +1,11 @@
+/* =============================================================================
+   SHOUKHEEN — GLOBAL STYLESHEET ENTRY POINT
+   Import order matters: tokens → base → animations → utilities → components
+   ============================================================================= */
+
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css";
+@import "./animations.css";
+@import "./utilities.css";
+@import "./components.css";

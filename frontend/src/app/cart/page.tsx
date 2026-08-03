@@ -21,6 +21,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import { formatPrice } from "@/lib/utils";
+import { DHAKA_DELIVERY_CHARGE, OUTSIDE_DELIVERY_CHARGE } from "@/lib/constants";
 
 export default function CartPage() {
   const { cartItems, addToCart, removeFromCart, updateQuantity, subtotalPrice } = useCart();
@@ -70,31 +72,30 @@ export default function CartPage() {
     }
   };
 
-  // Financial Calculations
-  const subtotalCents = cartItems.reduce(
+  // Financial Calculations (BDT)
+  const subtotal = cartItems.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
     0
   );
-  const subtotalDollars = subtotalCents / 100;
 
   // Coupon Discount
-  const discountDollars = appliedCoupon
-    ? (subtotalDollars * appliedCoupon.discountPercent) / 100
+  const discount = appliedCoupon
+    ? (subtotal * appliedCoupon.discountPercent) / 100
     : 0;
 
-  // Shipping Cost: Free over $50, else $5 for standard, $10 for express
-  const isFreeShippingEligible = subtotalDollars >= 50;
-  const shippingCostDollars = isFreeShippingEligible
+  // Shipping Cost: Free over ৳2,500, else ৳60 for standard (Dhaka), ৳120 for express/outside
+  const isFreeShippingEligible = subtotal >= 2500;
+  const shippingCost = isFreeShippingEligible
     ? 0
     : shippingMethod === "standard"
-    ? 5.0
-    : 10.0;
+    ? DHAKA_DELIVERY_CHARGE
+    : OUTSIDE_DELIVERY_CHARGE;
 
   // Tax Calculation (5% estimated VAT)
-  const taxDollars = (subtotalDollars - discountDollars) * 0.05;
+  const tax = (subtotal - discount) * 0.05;
 
   // Grand Total
-  const grandTotalDollars = subtotalDollars - discountDollars + shippingCostDollars + taxDollars;
+  const grandTotal = subtotal - discount + shippingCost + tax;
 
   return (
     <div className="min-h-screen bg-[#f8faf9] flex flex-col text-gray-900">
@@ -128,7 +129,7 @@ export default function CartPage() {
                     <span>🎉 Congratulations! You qualify for <strong>FREE Express Delivery</strong>!</span>
                   ) : (
                     <span>
-                      Add <strong>${(50 - subtotalDollars).toFixed(2)}</strong> more to get <strong>FREE Delivery</strong> across Bangladesh!
+                      Add <strong>{formatPrice(2500 - subtotal)}</strong> more to get <strong>FREE Delivery</strong> across Bangladesh!
                     </span>
                   )}
                 </div>
@@ -160,7 +161,7 @@ export default function CartPage() {
                           <span>Size: <strong className="text-gray-800">{item.selectedSize || "Standard"}</strong></span>
                         </div>
                         <div className="text-xs font-bold text-[#2d7a4c] pt-0.5">
-                          ${(item.product.price / 100).toFixed(2)} each
+                          {formatPrice(item.product.price)} each
                         </div>
                       </div>
                     </div>
@@ -189,7 +190,7 @@ export default function CartPage() {
                       {/* Total Price */}
                       <div className="text-right min-w-[70px]">
                         <span className="text-sm font-black text-gray-900">
-                          ${((item.product.price * item.quantity) / 100).toFixed(2)}
+                          {formatPrice(item.product.price * item.quantity)}
                         </span>
                       </div>
 
@@ -229,7 +230,7 @@ export default function CartPage() {
                           <img src={product.image} alt={product.name} className="w-14 h-14 rounded-xl object-cover border border-gray-100" />
                           <div>
                             <h4 className="text-xs font-bold text-gray-900 line-clamp-1">{product.name}</h4>
-                            <span className="text-xs font-extrabold text-[#2d7a4c]">${(product.price / 100).toFixed(2)}</span>
+                            <span className="text-xs font-extrabold text-[#2d7a4c]">{formatPrice(product.price)}</span>
                           </div>
                         </div>
                         <button
@@ -304,7 +305,7 @@ export default function CartPage() {
                         <span className="font-bold text-gray-800">Standard Shipping (2-3 Days)</span>
                       </div>
                       <span className="font-extrabold text-gray-900">
-                        {isFreeShippingEligible ? "FREE" : "$5.00"}
+                        {isFreeShippingEligible ? "FREE" : formatPrice(DHAKA_DELIVERY_CHARGE)}
                       </span>
                     </label>
                     <label className="flex items-center justify-between p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-[#2d7a4c] text-xs">
@@ -319,7 +320,7 @@ export default function CartPage() {
                         <span className="font-bold text-gray-800">Express Delivery (24 Hours)</span>
                       </div>
                       <span className="font-extrabold text-gray-900">
-                        {isFreeShippingEligible ? "FREE" : "$10.00"}
+                        {isFreeShippingEligible ? "FREE" : formatPrice(OUTSIDE_DELIVERY_CHARGE)}
                       </span>
                     </label>
                   </div>
@@ -329,31 +330,31 @@ export default function CartPage() {
                 <div className="space-y-2.5 pt-4 border-t border-gray-100 text-xs font-semibold">
                   <div className="flex justify-between text-gray-600">
                     <span>Subtotal</span>
-                    <span className="font-bold text-gray-900">${subtotalDollars.toFixed(2)}</span>
+                    <span className="font-bold text-gray-900">{formatPrice(subtotal)}</span>
                   </div>
 
                   {appliedCoupon && (
                     <div className="flex justify-between text-[#2d7a4c]">
                       <span>Coupon Discount ({appliedCoupon.discountPercent}%)</span>
-                      <span className="font-bold">-${discountDollars.toFixed(2)}</span>
+                      <span className="font-bold">-{formatPrice(discount)}</span>
                     </div>
                   )}
 
                   <div className="flex justify-between text-gray-600">
                     <span>Shipping Fee</span>
                     <span className="font-bold text-gray-900">
-                      {shippingCostDollars === 0 ? "FREE" : `$${shippingCostDollars.toFixed(2)}`}
+                      {shippingCost === 0 ? "FREE" : formatPrice(shippingCost)}
                     </span>
                   </div>
 
                   <div className="flex justify-between text-gray-600">
                     <span>Estimated VAT / Tax (5%)</span>
-                    <span className="font-bold text-gray-900">${taxDollars.toFixed(2)}</span>
+                    <span className="font-bold text-gray-900">{formatPrice(tax)}</span>
                   </div>
 
                   <div className="flex justify-between text-base font-black text-gray-900 pt-3 border-t border-gray-200">
                     <span>Total Amount</span>
-                    <span className="text-[#2d7a4c]">${grandTotalDollars.toFixed(2)}</span>
+                    <span className="text-[#2d7a4c]">{formatPrice(grandTotal)}</span>
                   </div>
                 </div>
 
