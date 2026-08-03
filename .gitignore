@@ -1,0 +1,29 @@
+# Dependency directories
+node_modules/
+vendor/
+
+# Next.js build output
+frontend/.next/
+frontend/out/
+
+# Laravel cache & storage
+backend/storage/logs/*.log
+backend/storage/framework/cache/
+backend/storage/framework/sessions/
+backend/storage/framework/views/
+backend/bootstrap/cache/*.php
+
+# Environment files
+.env
+.env.local
+.env.production
+backend/.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
