@@ -175,9 +175,9 @@ export function ProductCard({
         {showBuyNow && (
           <button
             onClick={handleBuyNow}
-            className="flex-1 py-2 px-1.5 sm:px-2.5 rounded-xl font-bold text-[10px] sm:text-[11px] bg-[#143e25] hover:bg-[#0c2a18] text-white flex items-center justify-center gap-1 transition-all shadow-xs whitespace-nowrap"
+            className="flex-1 py-2 px-2 sm:px-3 rounded-xl font-extrabold text-[10px] sm:text-[11px] bg-[#2d7a4c] hover:bg-[#23633d] text-white flex items-center justify-center gap-1 transition-all shadow-md shadow-[#2d7a4c]/20 whitespace-nowrap"
           >
-            <Zap className="w-3.5 h-3.5 fill-white shrink-0" /> Buy Now
+            <Zap className="w-3.5 h-3.5 fill-amber-300 text-amber-300 shrink-0" /> Buy Now
           </button>
         )}
       </div>

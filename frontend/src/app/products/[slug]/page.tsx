@@ -400,12 +400,12 @@ function ProductDetailContent({ params }: { params: Promise<{ slug: string }> })
                   )}
                 </button>
 
-                {/* Deep Green Buy Now Button */}
+                {/* Vibrant Buy Now Button */}
                 <button
                   onClick={handleBuyNow}
-                  className="flex-1 py-3.5 px-3 sm:px-5 rounded-2xl font-black text-xs sm:text-sm bg-[#143e25] hover:bg-[#0c2a18] text-white flex items-center justify-center gap-1.5 transition-all shadow-md whitespace-nowrap"
+                  className="flex-1 py-3.5 px-3 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm bg-[#2d7a4c] hover:bg-[#23633d] text-white flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-[#2d7a4c]/25 whitespace-nowrap"
                 >
-                  <Zap className="w-4 h-4 fill-white" /> Buy Now
+                  <Zap className="w-4 h-4 fill-amber-300 text-amber-300 shrink-0" /> Buy Now
                 </button>
 
                 {/* Wishlist Button */}

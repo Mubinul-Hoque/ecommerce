@@ -369,7 +369,7 @@ export default function CartPage() {
                 {/* Proceed to Checkout CTA */}
                 <Link
                   href="/checkout"
-                  className="w-full py-4 px-6 rounded-2xl bg-[#143e25] hover:bg-[#0c2a18] text-white font-black text-sm flex items-center justify-center gap-2 transition-all shadow-md text-center"
+                  className="w-full py-4 px-6 rounded-2xl bg-[#2d7a4c] hover:bg-[#23633d] text-white font-extrabold text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-[#2d7a4c]/20 text-center"
                 >
                   Proceed to Checkout <ArrowRight className="w-4 h-4" />
                 </Link>
